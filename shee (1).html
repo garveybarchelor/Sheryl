@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private For Sheryl ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+    background:linear-gradient(135deg,#ff0844,#1a001f);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Lock Screen */
+#lockScreen{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+input{
+    padding:12px;
+    border-radius:20px;
+    border:none;
+    margin:10px;
+    text-align:center;
+}
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:10px;
+}
+.yes{background:#00ff88;color:black;}
+.no{background:#ff1744;color:white;}
+
+/* Main Site */
+#mainSite{display:none;padding:20px;}
+
+/* Typing */
+#typing{
+    font-size:1.5rem;
+    min-height:50px;
+}
+
+/* Carousel */
+.carousel-container{
+    width:100%;
+    max-width:400px;
+    margin:30px auto;
+    overflow:hidden;
+    border-radius:20px;
+}
+.carousel-track{
+    display:flex;
+    transition:transform 0.7s ease-in-out;
+}
+.carousel-slide{min-width:100%;}
+.carousel-slide img{width:100%;display:block;}
+
+/* Proposal Scene */
+#proposalScene{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    transform:scale(0);
+    transition:0.7s ease;
+    z-index:10;
+}
+#proposalScene.show{transform:scale(1);}
+#ring{
+    font-size:100px;
+    position:absolute;
+    top:-200px;
+    transition:1.5s ease;
+}
+.drop{top:30%;}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h1>🔒 Private For Sheryl</h1>
+    <input type="password" id="passwordInput" placeholder="Enter Secret Word">
+    <button onclick="checkPassword()">Unlock ❤️</button>
+    <p id="error"></p>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite">
+
+<h1>Welcome <span id="herName"></span> ❤️</h1>
+<div id="typing"></div>
+
+<!-- Carousel -->
+<div class="carousel-container">
+    <div class="carousel-track" id="track">
+        <div class="carousel-slide"><img src="photo1.jpg"></div>
+        <div class="carousel-slide"><img src="photo2.jpg"></div>
+        <div class="carousel-slide"><img src="photo3.jpg"></div>
+    </div>
+</div>
+
+</div>
+
+<!-- Proposal -->
+<div id="proposalScene">
+    <div id="ring">💍</div>
+    <h1 style="margin-top:150px;">Will You Be My Partner? ❤️</h1>
+    <button class="yes" onclick="sheSaidYes()">YES 💖</button>
+    <button class="no" onclick="sheSaidNo()">NO 💔</button>
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<audio id="proposalMusic">
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+const secretPassword="foreverus";
+const herName="Sheryl";
+
+function checkPassword(){
+    let entered=document.getElementById("passwordInput").value;
+    if(entered===secretPassword){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("mainSite").style.display="block";
+        document.getElementById("herName").innerText=herName;
+        startTyping();
+        startSlideshow();
+    }else{
+        document.getElementById("error").innerText="Wrong password 💔";
+    }
+}
+
+/* Typing Animation */
+const message="From the moment I met you, my world became brighter...";
+let i=0;
+function startTyping(){
+    let typing=setInterval(()=>{
+        document.getElementById("typing").innerHTML+=message.charAt(i);
+        i++;
+        if(i>=message.length) clearInterval(typing);
+    },50);
+}
+
+/* Carousel */
+let index=0;
+const track=document.getElementById("track");
+const slides=document.querySelectorAll(".carousel-slide");
+
+function startSlideshow(){
+    setInterval(()=>{
+        if(index<slides.length-1){
+            index++;
+            track.style.transform=`translateX(-${index*100}%)`;
+        }else{
+            setTimeout(startProposal,2000);
+        }
+    },4000);
+}
+
+/* Proposal */
+function startProposal(){
+    document.getElementById("proposalScene").classList.add("show");
+    document.getElementById("bgMusic").pause();
+    document.getElementById("proposalMusic").play();
+    setTimeout(()=>document.getElementById("ring").classList.add("drop"),300);
+}
+
+/* YES PATH */
+function sheSaidYes(){
+    let rating=prompt("Rate your love for me from 0-10 ❤️");
+    if(rating<5){
+        document.body.innerHTML="<h1>Thank you for your honesty ❤️</h1>";
+    }else{
+        let valentine=confirm("Will you be my Valentine? 💘");
+        if(valentine){
+            document.body.innerHTML=`
+            <h1>She Said YES! 💖</h1>
+            <p>You are my forever, my always, my everything.</p>
+            <video width="80%" controls autoplay>
+            <source src="yourvideo.mp4" type="video/mp4">
+            </video>
+            `;
+        }else{
+            document.body.innerHTML="<h1>Thank you for your time ❤️</h1>";
+        }
+    }
+}
+
+/* NO PATH */
+function sheSaidNo(){
+    document.body.innerHTML="<h1>💔 My heart shattered... Goodbye...</h1>";
+    setTimeout(()=>window.close(),4000);
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},600);
+
+</script>
+
+</body>
+</html>
